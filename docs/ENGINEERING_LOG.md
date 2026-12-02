@@ -419,3 +419,10 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
 - Open after v1: the widow-pension ranking (next idea: a pension-type facet), an on-time birth-registration
   documents entry, building-rule entries, a held-out v2 from real users' questions in the fresh log, a
   learned router, fine-tuning. The Space API reports `zero-a10g` hardware: check Settings → Hardware.
+
+## 2026-12-02: v1.1 starts — blind held-out set v2
+
+- v1's 46 held-out questions were seen during fixes, so they are now a dev set. `eval/heldout_v2.jsonl`: 51 new
+  questions (30 in scope across 21 KB entries, 4 KB gaps, 5 weather, 5 news, 7 off-topic), frozen by SHA-256
+  before the help desk was run on them; leak check against all older sets and v1 (max similarity 0.49).
+  Rules: v1 for development, v2 once per final candidate. See eval/HELDOUT_V2.md.
