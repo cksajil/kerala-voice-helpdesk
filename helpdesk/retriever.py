@@ -284,10 +284,11 @@ class Retriever:
         if ce and len(top) > 1:
             # Opt-in (HELPDESK_RERANK): a cross-encoder re-orders the first rerank.K candidates; BM25,
             # the service filter and the boosts still decide which candidates those are.
-            sc = ce.scores(normalise(query), [rerank.passage_text(self.docs[i]) for i in top])
-            order = sorted(range(len(top)), key=lambda j: -sc[j])
-            self.last_rerank = {top[j]: sc[j] for j in order}
-            top = [top[j] for j in order]
+            head = top[:rerank.K]
+            sc = ce.scores(normalise(query), [rerank.passage_text(self.docs[i]) for i in head])
+            order = sorted(range(len(head)), key=lambda j: -sc[j])
+            self.last_rerank = {head[j]: sc[j] for j in order}
+            top = [head[j] for j in order] + top[rerank.K:]
         return [Hit(self.docs[i], rrf[i], float(bm[i]),
                     None if cos is None else float(cos[i])) for i in top[:k]]
 
