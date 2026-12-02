@@ -269,6 +269,9 @@ class Retriever:
             cos = self.doc_vecs @ qv
             for r, i in enumerate(sorted(pool, key=lambda i: -cos[i])):
                 rrf[i] += 1 / (rrf_k + r)
+        from . import rerank
+        ce = rerank.get()
+        want = max(k, rerank.K) if ce else k
         top, seen = [], set()
         for i in sorted(rrf, key=lambda i: -rrf[i]):
             key = normalise(self.docs[i]["title"], strip_punct=True)   # same row from several charters
@@ -276,10 +279,17 @@ class Retriever:
                 continue
             seen.add(key)
             top.append(i)
-            if len(top) == k:
+            if len(top) == want:
                 break
+        if ce and len(top) > 1:
+            # Opt-in (HELPDESK_RERANK): a cross-encoder re-orders the first rerank.K candidates; BM25,
+            # the service filter and the boosts still decide which candidates those are.
+            sc = ce.scores(normalise(query), [rerank.passage_text(self.docs[i]) for i in top])
+            order = sorted(range(len(top)), key=lambda j: -sc[j])
+            self.last_rerank = {top[j]: sc[j] for j in order}
+            top = [top[j] for j in order]
         return [Hit(self.docs[i], rrf[i], float(bm[i]),
-                    None if cos is None else float(cos[i])) for i in top]
+                    None if cos is None else float(cos[i])) for i in top[:k]]
 
     def _title_hits(self, query: str, pool: list[int]) -> dict[int, int]:
         """{pool index: number of distinctive question words its title has}. Facet words are left out
