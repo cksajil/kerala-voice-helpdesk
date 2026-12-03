@@ -1,0 +1,9 @@
+# MCP server (helpdesk/mcp_server.py), in its own virtualenv: mcp 1.x pulls sse-starlette, which wants a
+# newer starlette than the API's FastAPI pin allows. stdio does not use it, but keep the two apart.
+mcp==1.30.0
+pydantic>=2.7
+rank-bm25==0.2.2
+numpy
+requests
+feedparser==6.0.14
+pytest
