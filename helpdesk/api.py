@@ -111,10 +111,10 @@ class Service:
             self.model = Path(path).name
         elif BACKEND == "http":
             self.model = llm.LLM_URL
-        from .graph import build_graph
+        from .graph import build_engine
         from .retriever import Retriever
         self.retriever = Retriever(dense=os.getenv("HELPDESK_DENSE") == "1")
-        self.graph = build_graph(self.retriever)
+        self.graph = build_engine(self.retriever)
 
     def warm_up(self):
         from . import llm

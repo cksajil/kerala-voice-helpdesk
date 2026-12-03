@@ -39,10 +39,26 @@ def chat(system: str, user: str, max_tokens: int = 200, temperature: float = 0.2
     return r.json()["choices"][0]["message"]["content"].strip()
 
 
+def chat_json(messages: list[dict], schema: dict, max_tokens: int = 160, temperature: float = 0.0) -> str:
+    """One chat turn whose reply must be a JSON object matching `schema` (llama.cpp grammar). Used by the
+    ReAct engine (helpdesk/react.py); the default help-desk path never calls it."""
+    fmt = {"type": "json_object", "schema": schema}
+    if _llama is not None:
+        out = _llama.create_chat_completion(messages=messages, max_tokens=max_tokens, temperature=temperature,
+                                            response_format=fmt)
+        return out["choices"][0]["message"]["content"].strip()
+    r = requests.post(LLM_URL, timeout=LLM_TIMEOUT, json={
+        "model": LLM_MODEL, "temperature": temperature, "max_tokens": max_tokens, "messages": messages,
+        "response_format": {"type": "json_schema", "json_schema": {"name": "action", "schema": schema}}})
+    r.raise_for_status()
+    return r.json()["choices"][0]["message"]["content"].strip()
+
+
 # LangSmith (local development only, see README "Tracing"): with LANGSMITH_TRACING=true each model call
 # shows up as an "llm" run with its prompt and reply; without it traceable() does nothing.
 try:
     from langsmith import traceable
     chat = traceable(run_type="llm", name="gemma.chat")(chat)
+    chat_json = traceable(run_type="llm", name="gemma.chat_json")(chat_json)
 except ImportError:
     pass

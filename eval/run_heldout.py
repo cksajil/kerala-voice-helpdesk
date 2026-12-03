@@ -27,7 +27,7 @@ import csv
 import json
 import os
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from eval.run_answer_eval import has_fact
@@ -119,6 +119,9 @@ def summarise(items: list[dict], rows: list[dict]) -> dict:
         "refusal_precision": f"{tp}/{tp + fp}", "refusal_recall": f"{tp}/{pos}",
         "kb_gap": {"declined": sum(r["refused"] in (True, "True") for r in gap), "answered": sum(r["refused"] not in (True, "True") for r in gap)},
         "latency_s": {k: {"p50": round(pct(v, .5), 2), "p90": round(pct(v, .9), 2), "n": len(v)} for k, v in sorted(lat.items())},
+        "llm_calls": {"total": sum(int(r.get("llm_calls") or 0) for r in rows),
+                      "mean": round(sum(int(r.get("llm_calls") or 0) for r in rows) / max(len(rows), 1), 2)},
+        "tool_errors": dict(Counter(e for r in rows for e in json.loads(r.get("tool_errors") or "[]"))),
     }
 
 
@@ -144,17 +147,31 @@ def run(items: list[dict], args) -> list[dict]:
     os.environ.setdefault("HELPDESK_CANON", "1")
     os.environ.setdefault("HELPDESK_CTX_K", "1")
     meta = setup_llm(args.llm, args.threads)
+    from helpdesk import llm
     from helpdesk.graph import build_graph
     from helpdesk.retriever import Retriever
+    calls = {"n": 0}                                            # LLM calls per question, either engine
+    for name in ("chat", "chat_json"):
+        fn = getattr(llm, name)
+
+        def counted(*a, _fn=fn, **k):
+            calls["n"] += 1
+            return _fn(*a, **k)
+        setattr(llm, name, counted)
     t = time.perf_counter()
     retr = Retriever(dense=args.dense)
-    graph = build_graph(retr)
+    if args.engine == "react":
+        from helpdesk.react import build_react
+        graph = build_react(retr)
+    else:
+        graph = build_graph(retr)
     print(f"index built in {time.perf_counter() - t:.1f}s; {len(retr.docs)} passages; {meta}", flush=True)
     if args.llm == "inproc":                                    # one warm-up turn, not scored
         graph.invoke({"query": "ജനന സർട്ടിഫിക്കറ്റ് എങ്ങനെ കിട്ടും?"})
     rows = []
     for it in items:
         state, timings = {"query": it["question"]}, {}
+        calls["n"] = 0
         t0 = t = time.perf_counter()
         for upd in graph.stream({"query": it["question"]}, stream_mode="updates"):
             now = time.perf_counter()
@@ -172,7 +189,10 @@ def run(items: list[dict], args) -> list[dict]:
              "top1_title": (state.get("sources") or [{}])[0].get("title", "") if srcs else "",
              "district": weather_district(it["question"]) if state.get("route") == "weather" else "",
              "expect_kb": json.dumps(it["expect_kb"], ensure_ascii=False), "expect_fee": it.get("expect_fee") or "",
-             "answer": state.get("answer", ""), "timings": json.dumps(timings)}
+             "answer": state.get("answer", ""), "timings": json.dumps(timings),
+             "llm_calls": calls["n"], "tool_calls": state.get("tool_calls", ""),
+             "tool_errors": json.dumps(state.get("tool_errors") or []),
+             "trace": json.dumps(state.get("trace") or [], ensure_ascii=False)}
         r.update(score(it, r))
         r["human_verdict"] = ""
         rows.append(r)
@@ -202,6 +222,7 @@ def main():
     ap.add_argument("--threads", type=int, default=int(os.getenv("N_THREADS", "2")))
     ap.add_argument("--tag", default="")
     ap.add_argument("--only", help="comma-separated ids")
+    ap.add_argument("--engine", choices=["router", "react"], default="router")
     ap.add_argument("--set", default=str(SET), help="another file in the held-out schema (smoke tests)")
     ap.add_argument("--rescore", help="saved heldout_<tag>.csv: re-apply the verdicts, no graph")
     args = ap.parse_args()
