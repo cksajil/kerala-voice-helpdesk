@@ -419,3 +419,17 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
 - Open after v1: the widow-pension ranking (next idea: a pension-type facet), an on-time birth-registration
   documents entry, building-rule entries, a held-out v2 from real users' questions in the fresh log, a
   learned router, fine-tuning. The Space API reports `zero-a10g` hardware: check Settings → Hardware.
+
+## 2026-12-02: v1.1 starts — blind held-out set v2
+
+- v1's 46 held-out questions were seen during fixes, so they are now a dev set. `eval/heldout_v2.jsonl`: 51 new
+  questions (30 in scope across 21 KB entries, 4 KB gaps, 5 weather, 5 news, 7 off-topic), frozen by SHA-256
+  before the help desk was run on them; leak check against all older sets and v1 (max similarity 0.49).
+  Rules: v1 for development, v2 once per final candidate. See eval/HELDOUT_V2.md.
+
+## 2026-12-02: Phase 1 — cross-encoder re-ranker: no gain, stays off
+
+- `HELPDESK_RERANK=<model>` (opt-in, `helpdesk/rerank.py`) re-orders the first HELPDESK_RERANK_K BM25 candidates.
+- Dev (n = 97, Kaggle CPU, 2 threads): BM25 hit@1 83, hit@3 92, graph hit@1 80, 0.08 s. bge-reranker-v2-m3:
+  83 / 94 / 76, +10 s and ~830 MB. mMiniLMv2: 77 / 90 / 75, +1 s. gte-multilingual: 65 / 89 / 69, +4.4 s.
+- Off by default; the blind set v2 was not spent (no candidate). Details: eval/results/rerank/README.md.
