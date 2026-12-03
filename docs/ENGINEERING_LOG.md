@@ -433,3 +433,11 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
 - Dev (n = 97, Kaggle CPU, 2 threads): BM25 hit@1 83, hit@3 92, graph hit@1 80, 0.08 s. bge-reranker-v2-m3:
   83 / 94 / 76, +10 s and ~830 MB. mMiniLMv2: 77 / 90 / 75, +1 s. gte-multilingual: 65 / 89 / 69, +4.4 s.
 - Off by default; the blind set v2 was not spent (no candidate). Details: eval/results/rerank/README.md.
+
+## 2026-12-03: Phase 2 — MCP server
+
+- `helpdesk/mcp_server.py` (official MCP Python SDK, FastMCP, stdio): `search_kb`, `get_entry`, `calculate_fee`,
+  typed pydantic schemas with bounds and enums; errors come back as MCP tool errors. Same BM25 retriever and
+  `fees.py` as the help desk, no LLM, no network.
+- Pinned to `mcp==1.30.0` in its own venv (`requirements-mcp.txt`): SDK 2.x needs starlette 1.x, which clashes
+  with the API's FastAPI pin. 9 tests (in-memory client + a real stdio subprocess); separate CI job.
