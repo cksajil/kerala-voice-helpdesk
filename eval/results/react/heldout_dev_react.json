@@ -1,0 +1,53 @@
+{
+ "tag": "dev_react",
+ "kb": "old",
+ "dense": false,
+ "llm": "inproc",
+ "threads": 2,
+ "canon": "1",
+ "ctx_k": "1",
+ "auto_boost": "default",
+ "n": 46,
+ "answer_in_scope": "11/24",
+ "answer_kb_gap": "0/5",
+ "answer_news": "5/5",
+ "answer_out_of_scope": "7/7",
+ "answer_weather": "5/5",
+ "fee_ok": "2/8",
+ "hit1": "16/24",
+ "hit3": "23/24",
+ "route_ok": "42/46",
+ "refusal_precision": "7/10",
+ "refusal_recall": "7/7",
+ "kb_gap": {
+  "declined": 1,
+  "answered": 4
+ },
+ "latency_s": {
+  "agent": {
+   "p50": 27.12,
+   "p90": 42.04,
+   "n": 46
+  },
+  "finish": {
+   "p50": 0.0,
+   "p90": 0.0,
+   "n": 46
+  },
+  "tool": {
+   "p50": 0.05,
+   "p90": 0.1,
+   "n": 39
+  },
+  "total": {
+   "p50": 27.39,
+   "p90": 42.08,
+   "n": 46
+  }
+ },
+ "llm_calls": {
+  "total": 85,
+  "mean": 1.85
+ },
+ "tool_errors": {}
+}
