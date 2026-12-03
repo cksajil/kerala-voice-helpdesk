@@ -441,3 +441,12 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
   `fees.py` as the help desk, no LLM, no network.
 - Pinned to `mcp==1.30.0` in its own venv (`requirements-mcp.txt`): SDK 2.x needs starlette 1.x, which clashes
   with the API's FastAPI pin. 9 tests (in-memory client + a real stdio subprocess); separate CI job.
+
+## 2026-12-03: Phase 3 — ReAct engine: worse than the router, stays opt-in
+
+- `REPLY_ENGINE=react` (helpdesk/react.py): Gemma chooses kb_search / fee / weather / news / answer / decline as
+  grammar-constrained JSON, max 3 tool calls. Wired into the API and CLI via `graph.build_engine`.
+- Blind v2 (run once, both engines): in-scope correct 19/30 router vs 14/30 ReAct, hit@1 22 vs 13, off-topic
+  declined 6/7 vs 3/7, fee 6/12 both, LLM calls 0.67 vs 1.90, p50/p90 6.4/10.5 s vs 18.5/26.4 s. Zero tool-call
+  errors. Dev agrees. Router stays default. docs/router_vs_react.md.
+- First blind numbers for v1.1 default (router): route 50/51, in-scope 19/30, weather 5/5, news 5/5, off-topic 6/7.

@@ -42,7 +42,7 @@ base = {"GEMMA_GGUF": gguf, "N_THREADS": "2", "OMP_NUM_THREADS": "2", "MKL_NUM_T
 
 
 
-which = "blind"   # set to "blind" for the single blind run
+which = "dev"     # "blind" only for the single run per final candidate
 sset = "eval/heldout_v1.jsonl" if which == "dev" else "eval/heldout_v2.jsonl"
 for engine in ("router", "react"):
     tag = f"{which}_{engine}"
