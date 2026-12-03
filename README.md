@@ -177,6 +177,36 @@ python3 scripts/voice_chat.py                  # Enter, speak, Enter; Ctrl+C qui
 ```
 `--no-speak` prints the answer only; `--file q.wav` asks one recorded question.
 
+## MCP server (knowledge-base search and fee calculator as tools)
+`helpdesk/mcp_server.py` exposes the help desk's retrieval and fee bands to any MCP client over stdio (official
+Python MCP SDK, `FastMCP`). Tools, with typed input schemas; invalid input comes back as a tool error:
+
+| tool | input | returns |
+|---|---|---|
+| `search_kb` | `query` (2–500 chars), `k` (1–5), optional `service` (enum) | passages: id, title, Malayalam text, tier, source URL, check date |
+| `get_entry` | `entry_id` | one entry |
+| `calculate_fee` | `kind` (`birth_death_registration` / `marriage_registration` / `trade_licence`), `days_since_event`, `investment_rupees`, `sector`, `bpl_or_sc_st` | fee in rupees, the rule in Malayalam, source entry ids |
+
+No LLM and no network calls: it reads the local knowledge base. Set it up in its own virtualenv:
+```bash
+python3 -m venv .venv-mcp && .venv-mcp/bin/pip install -r requirements-mcp.txt
+.venv-mcp/bin/python -m pytest -q tests/test_mcp_server.py
+```
+Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS), with your paths:
+```json
+{
+  "mcpServers": {
+    "kerala-helpdesk": {
+      "command": "/Users/you/kerala-voice-helpdesk/.venv-mcp/bin/python",
+      "args": ["-m", "helpdesk.mcp_server"],
+      "env": {"PYTHONPATH": "/Users/you/kerala-voice-helpdesk", "HELPDESK_CANON": "1"}
+    }
+  }
+}
+```
+Restart Claude Desktop; the three tools appear under the tools icon. Other clients (MCP Inspector:
+`npx @modelcontextprotocol/inspector .venv-mcp/bin/python -m helpdesk.mcp_server`) take the same command.
+
 ## Tracing with LangSmith (local development only)
 Traces hold the questions and answers, and user logs never go to an external API, so tracing is for
 your own runs: `helpdesk.cli`, eval scripts and the notebooks on your computer. The API
