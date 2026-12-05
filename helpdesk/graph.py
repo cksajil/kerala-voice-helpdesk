@@ -369,3 +369,11 @@ def build_graph(retriever: Retriever | None = None):
 def ask(query: str, graph=None) -> State:
     graph = graph or build_graph()
     return graph.invoke({"query": query})
+
+
+def build_engine(retriever: Retriever | None = None):
+    """The reply engine chosen by REPLY_ENGINE: "router" (default, the v1 graph) or "react" (opt-in, v1.1)."""
+    if os.getenv("REPLY_ENGINE", "router").lower() == "react":
+        from .react import build_react
+        return build_react(retriever)
+    return build_graph(retriever)

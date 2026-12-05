@@ -1,0 +1,73 @@
+{
+ "tag": "blind_router",
+ "kb": "old",
+ "dense": false,
+ "llm": "inproc",
+ "threads": 2,
+ "canon": "1",
+ "ctx_k": "1",
+ "auto_boost": "default",
+ "n": 51,
+ "answer_in_scope": "19/30",
+ "answer_kb_gap": "0/4",
+ "answer_news": "5/5",
+ "answer_out_of_scope": "6/7",
+ "answer_weather": "5/5",
+ "fee_ok": "6/12",
+ "hit1": "22/30",
+ "hit3": "27/30",
+ "route_ok": "50/51",
+ "refusal_precision": "6/9",
+ "refusal_recall": "6/7",
+ "kb_gap": {
+  "declined": 1,
+  "answered": 3
+ },
+ "latency_s": {
+  "answer": {
+   "p50": 6.78,
+   "p90": 10.39,
+   "n": 44
+  },
+  "calc": {
+   "p50": 0.0,
+   "p90": 0.0,
+   "n": 38
+  },
+  "news": {
+   "p50": 1.05,
+   "p90": 1.11,
+   "n": 5
+  },
+  "other": {
+   "p50": 0.0,
+   "p90": 0.0,
+   "n": 3
+  },
+  "retrieve": {
+   "p50": 0.23,
+   "p90": 0.38,
+   "n": 34
+  },
+  "router": {
+   "p50": 0.01,
+   "p90": 0.19,
+   "n": 51
+  },
+  "total": {
+   "p50": 6.39,
+   "p90": 10.46,
+   "n": 51
+  },
+  "weather": {
+   "p50": 0.66,
+   "p90": 0.66,
+   "n": 5
+  }
+ },
+ "llm_calls": {
+  "total": 34,
+  "mean": 0.67
+ },
+ "tool_errors": {}
+}

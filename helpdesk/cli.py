@@ -4,11 +4,11 @@ import json
 import sys
 import time
 
-from .graph import build_graph
+from .graph import build_engine
 
 
 def main():
-    g = build_graph()
+    g = build_engine()
     qs = sys.argv[1:] or iter(lambda: input("ചോദ്യം> "), "")
     prev = {}
     for q in qs:
