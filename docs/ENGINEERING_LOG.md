@@ -450,3 +450,10 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
   declined 6/7 vs 3/7, fee 6/12 both, LLM calls 0.67 vs 1.90, p50/p90 6.4/10.5 s vs 18.5/26.4 s. Zero tool-call
   errors. Dev agrees. Router stays default. docs/router_vs_react.md.
 - First blind numbers for v1.1 default (router): route 50/51, in-scope 19/30, weather 5/5, news 5/5, off-topic 6/7.
+
+## 2026-12-05: Phase 4 — cloud deploy on the existing Space
+
+- A new Docker Space was refused (HTTP 402: free cpu-basic Docker/Gradio Spaces now need HF PRO). Owner chose to
+  add the API to the existing Space instead: `ask` (gr.api) in app.py, same graph, no TTS, not logged.
+- Restart 231 s; 46 dev questions: client p50 2.7 s / p90 5.5 s, server p50 2.2 / p90 5.0 s; $0 per 1,000
+  answers. RAM not exposed. docs/deploy.md.
