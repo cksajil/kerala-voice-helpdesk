@@ -21,7 +21,7 @@ flowchart LR
 | stage | p50 | p90 | memory |
 |---|---|---|---|
 | router (keywords) | 0.01 s | 0.19 s | — |
-| retrieve (BM25 over 2,791 passages) | 0.23 s | 0.38 s | ~50 MB index |
+| retrieve (BM25 over 2,791 passages) | 0.23 s | 0.38 s | small (in API container) |
 | fee calculator | <0.01 s | <0.01 s | — |
 | weather / news HTTP | 0.7 s / 1.1 s | (6 s timeout) | — |
 | Gemma answer (one call, prompt cache) | 6.8 s | 10.4 s | ~3 GB GGUF + KV, cache 512–2048 MB |
@@ -32,7 +32,7 @@ On the Space (faster CPU): p50 2.7 s, p90 5.5 s for the text API. Voice adds ASR
 
 ## Cost
 Free Space: $0 per 1,000 answers. Self-hosted 2-vCPU VM at ~6 s per answer serves ~600 answers/hour on one
-worker; at a typical ~$0.05/hour for that size, about $0.08 per 1,000 answers plus idle time. No paid APIs.
+worker; assuming ~$0.05/hour for that size (not priced for a specific provider), about $0.08 per 1,000 answers plus idle time. No paid APIs.
 
 ## Failure modes
 - **Wrong passage first** (8/30 blind): close services share words; facet boosts help, a re-ranker did not.
