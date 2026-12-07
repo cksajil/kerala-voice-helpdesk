@@ -27,6 +27,31 @@ off-topic question) and how the system is built. Built with `docs/video/build.py
 - An eval suite (routing, retrieval hit@3, refusals, a 100-question answer eval and multi-turn conversations) and fixes driven by real conversation logs, recorded below.
 - A whole spoken turn takes 0.7–10.9 s on the Space (25 Nov live checks); answers that need Gemma are the slow ones.
 
+## v1.1 (Dec 2026): blind held-out v2
+
+`eval/heldout_v2.jsonl`: 51 new spoken-style questions (30 service, 4 the KB cannot answer, 5 weather, 5 news,
+7 off-topic), frozen by hash before any run, each configuration run once. v1's set is now the dev set.
+Kaggle CPU, 2 threads, Gemma 4 E2B Q4_0, BM25. v1.1 adopted no new default (both experiments lost), so the
+default column is also the v1 pipeline on fresh questions.
+
+| | v1 blind (Nov, heldout v1) | **v1.1 default = router (heldout v2)** | v1.1 opt-in ReAct (heldout v2) |
+|---|---|---|---|
+| Routing | 38/46 | **50/51** | 44/51 |
+| Service answers correct | 16/24 | **19/30** | 14/30 |
+| Right passage first (hit@1) | 19/24 | **22/30** | 13/30 |
+| Fees exactly right | 5/8 | 6/12 | 6/12 |
+| Weather / news | 1/5, 3/5 | **5/5, 5/5** | 5/5, 5/5 |
+| Off-topic declined | 6/7 | **6/7** | 3/7 |
+| LLM calls per question | — | **0.67** | 1.90 |
+| Latency p50 / p90 | 10 / 18.5 s | **6.4 / 10.5 s** * | 18.5 / 26.4 s |
+
+\* Different Kaggle CPU from the November run; compare latency within a column's run only.
+
+- **Cross-encoder re-ranker** (`HELPDESK_RERANK`, off): no gain on dev, blind set not spent. [eval/results/rerank](eval/results/rerank/README.md)
+- **ReAct engine** (`REPLY_ENGINE=react`, off): [docs/router_vs_react.md](docs/router_vs_react.md)
+- **MCP server**: [section below](#mcp-server-knowledge-base-search-and-fee-calculator-as-tools)
+- **Text API on the Space** (`ask`): [docs/deploy.md](docs/deploy.md). **Design**: [docs/design.md](docs/design.md)
+
 ## Results (13–25 Nov 2026)
 
 **Held-out set** `eval/heldout_v1.jsonl`: 46 Malayalam questions written for evaluation only and frozen

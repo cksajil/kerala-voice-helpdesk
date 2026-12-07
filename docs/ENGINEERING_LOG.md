@@ -457,3 +457,8 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
   add the API to the existing Space instead: `ask` (gr.api) in app.py, same graph, no TTS, not logged.
 - Restart 231 s; 46 dev questions: client p50 2.7 s / p90 5.5 s, server p50 2.2 / p90 5.0 s; $0 per 1,000
   answers. RAM not exposed. docs/deploy.md.
+
+## 2026-12-06: Phase 5 — design doc, README v1.1 table
+
+- docs/design.md (diagram, per-stage budget, cost, failure modes, 10× traffic, router vs ReAct); README v1.1
+  section with v1 blind vs v1.1 default vs ReAct on blind v2. LinkedIn draft given to the owner, not posted.
