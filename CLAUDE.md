@@ -42,3 +42,13 @@
   default 0) helped tuned sets but not held-out, so it stays off.
 - Demo video: `docs/video/` (build scripts, marks for the owner's recording; the recording itself is not
   in the repo). This session cannot push to branches other than its own or delete branches: ask the owner.
+
+## State after v1.1 (6 Dec 2026)
+- Held-out v1 is now the DEV set. Blind set: `eval/heldout_v2.jsonl` (51, frozen by hash); it has been run once
+  for the router and once for ReAct. Any new final candidate gets one run; write held-out v3 before more tuning.
+- Opt-in, off by default: `HELPDESK_RERANK` (no gain), `REPLY_ENGINE=react` (worse on blind). MCP server:
+  `python -m helpdesk.mcp_server`, own venv with `requirements-mcp.txt` (mcp 1.30, SDK 2.x clashes with FastAPI).
+- The Space has a text API `ask` (gr.api in its app.py; not logged). Free Docker Spaces need HF PRO, so no
+  separate API Space. Measure with `deploy/measure_space.py` (host `sajilck-malayalam-voice-assistant.hf.space`
+  is allowed in the kaggle-hf environment). The Space's helpdesk/ code is older than main (default path same).
+- Engineering Log Google Doc: section 19 is the latest.
