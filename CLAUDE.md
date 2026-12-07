@@ -51,4 +51,4 @@
 - The Space has a text API `ask` (gr.api in its app.py; not logged). Free Docker Spaces need HF PRO, so no
   separate API Space. Measure with `deploy/measure_space.py` (host `sajilck-malayalam-voice-assistant.hf.space`
   is allowed in the kaggle-hf environment). The Space's helpdesk/ matches main 3e1fb18 (synced 7 Dec).
-- Engineering Log Google Doc: section 19 is the latest.
+- Engineering Log Google Doc: section 20 is the latest.
