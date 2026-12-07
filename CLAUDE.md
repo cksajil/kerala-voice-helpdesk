@@ -50,5 +50,5 @@
   `python -m helpdesk.mcp_server`, own venv with `requirements-mcp.txt` (mcp 1.30, SDK 2.x clashes with FastAPI).
 - The Space has a text API `ask` (gr.api in its app.py; not logged). Free Docker Spaces need HF PRO, so no
   separate API Space. Measure with `deploy/measure_space.py` (host `sajilck-malayalam-voice-assistant.hf.space`
-  is allowed in the kaggle-hf environment). The Space's helpdesk/ code is older than main (default path same).
+  is allowed in the kaggle-hf environment). The Space's helpdesk/ matches main 3e1fb18 (synced 7 Dec).
 - Engineering Log Google Doc: section 19 is the latest.
