@@ -462,3 +462,12 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
 
 - docs/design.md (diagram, per-stage budget, cost, failure modes, 10× traffic, router vs ReAct); README v1.1
   section with v1 blind vs v1.1 default vs ReAct on blind v2. LinkedIn draft given to the owner, not posted.
+
+## 2026-12-07: Space helpdesk/ synced with main
+
+- Owner's request: `helpdesk/` on the Space (sajilck/malayalam-voice-assistant) replaced by main 3e1fb18. Only that
+  folder was pushed; app.py and data/ untouched (data was already identical). The diff was opt-in code only:
+  title boost (HELPDESK_TITLE_BOOST=0), re-ranker (HELPDESK_RERANK unset), `llm.chat_json` and `graph.build_engine`
+  (unused by the Space's app.py), plus api.py, mcp_server.py, react.py, rerank.py, tracing.py.
+- Space restarted in 169 s. Name clash to remember: the Space's app.py has its own REPLY_ENGINE (helpdesk | direct);
+  it calls build_graph directly, so the help desk's REPLY_ENGINE=react cannot switch on there.
