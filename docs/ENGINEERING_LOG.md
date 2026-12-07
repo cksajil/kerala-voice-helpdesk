@@ -474,3 +474,12 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
 - Check after the sync (46 dev questions on the text API, compared with the 5 Dec run): routes 46/46 and top source
   46/46 the same; answer text identical for 36/46 (10 differ: as many as the live weather + news questions, not
   checked one by one). Latency client p50 2.4 s / p90 4.0 s (5 Dec: 2.7 / 5.5 s).
+
+## 2026-12-07: v1.1 complete
+
+- All v1.1 work is merged into main (PRs #16–#23): blind set v2, re-ranker (off, no gain), MCP server, ReAct
+  (off, worse on blind), text API on the Space, design doc and README v1.1 table, Space helpdesk/ sync.
+- Default pipeline unchanged; on blind v2: routing 50/51, service answers 19/30, weather 5/5, news 5/5,
+  off-topic declined 6/7, p50 6.4 s on Kaggle CPU (2 threads).
+- Open: fees 6/12, KB gaps answered 3/4, wrong passage first ~1 in 4; v1 open items; write held-out v3 before
+  further tuning. LinkedIn draft with the owner, not posted. Hugging Face: no PRO, no charges (owner checks Billing).
