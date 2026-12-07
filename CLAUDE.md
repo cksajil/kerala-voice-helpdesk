@@ -25,8 +25,7 @@
   form, so compare its output only after `restore_chillus`.
 
 ## State after v1 (26 Nov 2026)
-- v1 is live and announced on LinkedIn (26 Nov). `main` and the Space (commit 848461d) run the same help-desk
-  code. The open items after v1 are at the end of `docs/ENGINEERING_LOG.md` (widow-pension ranking, on-time
+- v1 is live and announced on LinkedIn (26 Nov). (Space code sync: see "State after v1.1".) The open items after v1 are at the end of `docs/ENGINEERING_LOG.md` (widow-pension ranking, on-time
   birth-registration entry, building rules, held-out v2 from real users, learned router, fine-tuning).
 - Owner's records: Google Docs "Kerala Voice Helpdesk v1 – Engineering Log & Methodology" (numbered sections;
   14 is the latest) and "Daily Report" (dated entries). Append a dated entry to both, and to
@@ -51,4 +50,4 @@
 - The Space has a text API `ask` (gr.api in its app.py; not logged). Free Docker Spaces need HF PRO, so no
   separate API Space. Measure with `deploy/measure_space.py` (host `sajilck-malayalam-voice-assistant.hf.space`
   is allowed in the kaggle-hf environment). The Space's helpdesk/ matches main 3e1fb18 (synced 7 Dec).
-- Engineering Log Google Doc: section 20 is the latest.
+- Engineering Log Google Doc: section 21 is the latest.
