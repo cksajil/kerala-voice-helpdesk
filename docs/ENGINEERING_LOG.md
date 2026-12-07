@@ -471,3 +471,6 @@ from importing helpdesk.api first. It already failed this way on main, so it pre
   (unused by the Space's app.py), plus api.py, mcp_server.py, react.py, rerank.py, tracing.py.
 - Space restarted in 169 s. Name clash to remember: the Space's app.py has its own REPLY_ENGINE (helpdesk | direct);
   it calls build_graph directly, so the help desk's REPLY_ENGINE=react cannot switch on there.
+- Check after the sync (46 dev questions on the text API, compared with the 5 Dec run): routes 46/46 and top source
+  46/46 the same; answer text identical for 36/46 (10 differ: as many as the live weather + news questions, not
+  checked one by one). Latency client p50 2.4 s / p90 4.0 s (5 Dec: 2.7 / 5.5 s).
